@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>Sistema Distribuidora de Gás</title>
+
+
+<link rel="stylesheet" href="style.css">
+
+
+</head>
+
+
+<body>
+
+
+<header>
+
+<h1>🔥 Sistema Distribuidora de Gás</h1>
+
+<p>Controle de carga, rampa e fechamento diário</p>
+
+</header>
+
+
+
+
+
+<section class="painel">
+
+
+<h2>Calculadora de Carga</h2>
+
+
+<label>
+Valor total da carga
+</label>
+
+
+<input 
+type="number"
+id="valorCarga"
+placeholder="Ex: 14338">
+
+
+
+<label>
+Tabela P13
+</label>
+
+
+<select id="tabela">
+
+<option value="76">
+Tabela 76 - R$76,00
+</option>
+
+
+<option value="78">
+Tabela 78 - R$78,00
+</option>
+
+
+<option value="80">
+Tabela 80 - R$80,00
+</option>
+
+
+</select>
+
+
+
+<label>
+Outros gases
+</label>
+
+
+<select id="tipoEspecial">
+
+
+<option value="P13">
+P13
+</option>
+
+
+<option value="P20">
+P20 - R$130,00
+</option>
+
+
+<option value="P45">
+P45 - R$300,00
+</option>
+
+
+</select>
+
+
+
+<button onclick="calcularCarga()">
+Calcular Carga
+</button>
+
+
+
+<div id="resultadoCarga"></div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<section class="painel">
+
+
+<h2>Calculadora de Rampa</h2>
+
+
+
+<label>
+Altura
+</label>
+
+
+<input id="altura" type="number">
+
+
+
+<label>
+Largura
+</label>
+
+
+<input id="largura" type="number">
+
+
+
+<label>
+Comprimento
+</label>
+
+
+<input id="comprimento" type="number">
+
+
+
+<button onclick="calcularRampa()">
+Calcular Rampa
+</button>
+
+
+
+<div id="resultadoRampa"></div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<section class="painel">
+
+
+<h2>Fechamento Diário</h2>
+
+
+
+<select id="tipoGas">
+
+
+<option>P13</option>
+
+<option>P20</option>
+
+<option>P45</option>
+
+
+</select>
+
+
+
+<select id="statusGas">
+
+
+<option>Cheio</option>
+
+<option>Vazio</option>
+
+
+</select>
+
+
+
+<input 
+id="quantidadeGas"
+type="number"
+placeholder="Quantidade">
+
+
+
+<button onclick="adicionarFechamento()">
+Adicionar
+</button>
+
+
+
+
+
+<table>
+
+
+<thead>
+
+<tr>
+
+<th>Data</th>
+<th>Produto</th>
+<th>Status</th>
+<th>Quantidade</th>
+<th>Ações</th>
+
+
+</tr>
+
+
+</thead>
+
+
+<tbody id="tabelaFechamento">
+
+
+</tbody>
+
+
+</table>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<section class="dashboard">
+
+
+<div class="card">
+P13 Cheio
+<span id="p13Cheio">0</span>
+</div>
+
+
+<div class="card">
+P13 Vazio
+<span id="p13Vazio">0</span>
+</div>
+
+
+<div class="card">
+P20 Cheio
+<span id="p20Cheio">0</span>
+</div>
+
+
+<div class="card">
+P20 Vazio
+<span id="p20Vazio">0</span>
+</div>
+
+
+<div class="card">
+P45 Cheio
+<span id="p45Cheio">0</span>
+</div>
+
+
+<div class="card">
+P45 Vazio
+<span id="p45Vazio">0</span>
+</div>
+
+
+</section>
+
+
+
+
+
+
+<button onclick="gerarPDFGeral()">
+📄 Gerar Relatório PDF
+</button>
+
+
+
+<button onclick="exportarDados()">
+Exportar Dados
+</button>
+
+
+
+<button onclick="limparDados()">
+Limpar Dados
+</button>
+
+
+
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+
+<script src="script.js"></script>
+
+
+
+</body>
+
+</html>
